@@ -1,0 +1,4 @@
+app: 
+	token: 
+		secret: "123456789"
+		expireTime: 7200
