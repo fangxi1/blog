@@ -8,16 +8,16 @@ import (
 var db *gorm.DB
 type Users struct {
 	gorm.Model      
-	Name     string  `gorm:"unique;not null`        
+	Name     string  `gorm:"unique;not null"`        
 	Password string  `gorm:"not null"`        
 	Email    string  `gorm:"unique;not null"`        
-	Status   int           
+	Status   int     `gorm:"comment:1-未认证,2-已认证;default:1"`     
 	
 }
 
 type Posts struct {
 	gorm.Model
-	UserId   int         
+	UserId   uint         
 	Title    string   `gorm:"not null"`       
 	Content  string   `gorm:"not null"`      
 	Status   int          
@@ -27,7 +27,7 @@ type Posts struct {
 
 type Comments struct {
 	gorm.Model
-	UserId   int          `gorm:"not null"`
+	UserId   uint          `gorm:"not null"`
 	PostId   int          `gorm:"not null"`
 	Content  string       `gorm:"not null"`   
 	Status   int          

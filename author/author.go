@@ -4,8 +4,8 @@ import (
 	"blog/bean"
 	"errors"
 	"fmt"
-	"strings"
-
+	// "strings"
+	"gorm.io/gorm"
 	"github.com/dgrijalva/jwt-go"
 	"github.com/gin-gonic/gin"
 )
@@ -18,9 +18,9 @@ func ParseAuthor(c *gin.Context) (bean.Users, error) {
 	}
 
 	// 处理 Bearer token 格式
-	if strings.HasPrefix(tokenString, "Bearer ") {
-		tokenString = strings.TrimPrefix(tokenString, "Bearer ")
-	}
+	// if strings.HasPrefix(tokenString, "Bearer ") {
+	// 	tokenString = strings.TrimPrefix(tokenString, "Bearer ")
+	// }
 
 	// 密钥
 	secretKey := "1111"
@@ -59,6 +59,6 @@ func ParseAuthor(c *gin.Context) (bean.Users, error) {
 	if !ok {
 		return user, errors.New("invalid email in token")
 	}
-	user = bean.Users{ID: int(userID), Name: name, Email: email}
+	user = bean.Users{Model: gorm.Model{ID:uint(userID)}, Name: name, Email: email}
 	return user, nil
 }

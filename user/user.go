@@ -1,6 +1,7 @@
 package user
 
 import (
+	"blog/author"
 	"blog/bean"
 	"errors"
 	"net/http"
@@ -23,8 +24,8 @@ func Register(c *gin.Context) {
 		return 
 	}
 	var existingUser bean.Users
-	err := bean.GetDB().Where("name=?", user.Name).First(&existingUser).Error;
-	if  err != nil && !errors.Is(err,gorm.ErrRecordNotFound) { 
+	err := bean.GetDB().Debug().Where("name=?", user.Name).Find(&existingUser).Error; 
+	if err != nil && !errors.Is(err,gorm.ErrRecordNotFound) { 
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "注册用户失败"})
 		return
 	}
@@ -86,5 +87,20 @@ func Login(c *gin.Context) {
 	})
 
 }
+/**
+ * 认证用户
+ */
+func AuthorUser(c *gin.Context) { 
+	user,err:=author.ParseAuthor(c)
+	if err != nil { 
+		c.JSON(401, gin.H{"error": err.Error()})
+		return 
+	}
+	if err=bean.GetDB().Model(&user).Update("Status",2).Error;err != nil { 
+		c.JSON(500, gin.H{"error": "服务器错误"})
+		return
+	}
+	c.JSON(200, gin.H{"message": "认证成功"})
 
+}
 
